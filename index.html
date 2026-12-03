@@ -6,20 +6,21 @@
   <title>Petrina Ho — Growth & Performance Marketing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #FAF9F6;
       --surface: #FFFFFF;
       --text: #141413;
       --muted: #5C5B57;
-      --accent: #1E40AF;
+      --accent: #1D4ED8;
       --accent-soft: #EFF6FF;
       --border: #E5E2DC;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Inter', -apple-system, sans-serif;
       background-color: var(--bg);
@@ -29,18 +30,28 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Navigation */
-    nav {
+    /* Sticky Top Navigation */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--border);
     }
 
     .logo {
@@ -53,25 +64,26 @@
 
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 26px;
+      align-items: center;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       transition: color 0.2s;
     }
 
     .nav-links a:hover { color: var(--text); }
 
-    /* Hero */
+    /* Hero / Operator Introduction */
     .hero {
-      padding: 72px 0 56px;
+      padding: 76px 0 52px;
     }
 
-    .badge {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -81,10 +93,10 @@
       font-weight: 600;
       padding: 6px 14px;
       border-radius: 99px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    .badge-dot {
+    .eyebrow-dot {
       width: 7px;
       height: 7px;
       background: #2563EB;
@@ -93,11 +105,11 @@
 
     h1 {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-size: clamp(2.45rem, 5vw, 3.45rem);
       font-weight: 500;
       line-height: 1.12;
       letter-spacing: -0.02em;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     h1 em {
@@ -105,428 +117,701 @@
       color: var(--accent);
     }
 
-    .hero p {
-      font-size: 1.1rem;
+    .intro-text {
+      font-size: 1.07rem;
       color: var(--muted);
-      max-width: 640px;
-      margin-bottom: 32px;
+      max-width: 690px;
+      margin-bottom: 16px;
     }
 
-    .cta-row {
+    .intro-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
       display: flex;
-      flex-wrap: wrap;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .btn-primary {
       background: var(--text);
       color: #FFF;
-      padding: 12px 22px;
+      padding: 11px 22px;
       border-radius: 8px;
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: opacity 0.2s;
     }
 
     .btn-primary:hover { opacity: 0.85; }
 
-    .btn-secondary {
+    .btn-outline {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 12px 22px;
+      padding: 11px 22px;
       border-radius: 8px;
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: border-color 0.2s;
     }
 
-    .btn-secondary:hover { border-color: var(--text); }
+    .btn-outline:hover { border-color: var(--text); }
 
-    /* Metrics Strip */
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 16px;
-      padding: 32px 0;
+    /* Brand Carousel */
+    .brands-section {
+      padding: 30px 0;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+      overflow: hidden;
     }
 
-    .metric-card h3 {
-      font-size: 1.65rem;
+    .brands-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .marquee-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scrollBrands 28s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-right: 16px;
+    }
+
+    .brand-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 11px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-name {
       font-weight: 700;
-      letter-spacing: -0.03em;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
       color: var(--text);
     }
 
-    .metric-card p {
-      font-size: 0.85rem;
+    .brand-sector {
+      font-size: 0.72rem;
       color: var(--muted);
-      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    @keyframes scrollBrands {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     /* Sections */
     section {
-      padding: 64px 0;
+      padding: 68px 0;
       border-bottom: 1px solid var(--border);
+      scroll-margin-top: 64px;
     }
 
     .section-label {
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 28px;
-    }
-
-    /* Case Studies / Proof of Work */
-    .case-grid {
-      display: grid;
-      gap: 20px;
-    }
-
-    .case-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .case-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -10px rgba(0,0,0,0.06);
-    }
-
-    .case-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
       color: var(--accent);
       font-weight: 600;
       margin-bottom: 8px;
     }
 
-    .case-card h3 {
-      font-size: 1.25rem;
+    .section-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    /* Quick Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .stat-box h3 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-box p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* 4 Core Growth Pillars (Replaces Resume Timeline!) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pillar-brands {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.15rem;
       font-weight: 600;
       margin-bottom: 10px;
       letter-spacing: -0.01em;
     }
 
-    .case-card p {
+    .pillar-card p {
+      font-size: 0.92rem;
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .tags {
+    .pill-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .tag {
+    .pill {
       background: var(--bg);
       border: 1px solid var(--border);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       padding: 4px 10px;
       border-radius: 6px;
+      font-weight: 500;
       color: var(--text);
+    }
+
+    /* Deep-Dive Playbooks */
+    .cases-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .case-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .case-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .case-context {
+      font-size: 0.8rem;
+      color: var(--muted);
       font-weight: 500;
     }
 
-    /* Experience Timeline */
-    .exp-item {
-      margin-bottom: 36px;
-    }
-
-    .exp-item:last-child { margin-bottom: 0; }
-
-    .exp-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .exp-role {
+    .case-box h3 {
+      font-size: 1.2rem;
       font-weight: 600;
-      font-size: 1.05rem;
+      margin-bottom: 14px;
     }
 
-    .exp-company {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .exp-date {
-      font-size: 0.85rem;
+    .case-breakdown {
+      display: grid;
+      gap: 10px;
+      font-size: 0.93rem;
       color: var(--muted);
     }
 
-    .exp-list {
-      margin-top: 10px;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.94rem;
+    .case-breakdown strong {
+      color: var(--text);
     }
 
-    .exp-list li { margin-bottom: 6px; }
-
-    /* Stack */
-    .stack-group {
-      margin-bottom: 20px;
+    /* Toolkit & Background (Education tucked cleanly here) */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
     }
 
-    .stack-group h4 {
-      font-size: 0.9rem;
+    .stack-block h4 {
+      font-size: 0.92rem;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    /* Footer */
+    .bg-item {
+      margin-bottom: 14px;
+      font-size: 0.91rem;
+    }
+
+    .bg-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Single Clean Contact Footer */
     footer {
-      padding: 64px 0 80px;
-      text-align: left;
+      padding: 68px 0 84px;
+      scroll-margin-top: 64px;
     }
 
     footer h2 {
       font-family: 'Newsreader', Georgia, serif;
       font-size: 2rem;
       font-weight: 500;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     footer p {
       color: var(--muted);
+      max-width: 540px;
       margin-bottom: 24px;
+      font-size: 0.98rem;
     }
 
-    @media (max-width: 600px) {
-      .hero { padding: 48px 0 40px; }
-      .nav-links { display: none; }
+    .contact-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+
+    .contact-links a.text-link {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .pillars-grid, .two-col { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; font-size: 0.82rem; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <a href="#" class="logo">PETRINA HO</a>
-      <div class="nav-links">
-        <a href="#work">Selected Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#stack">MarTech Stack</a>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#about" class="logo">Petrina Ho</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#capabilities">What I Do</a>
+        <a href="#playbooks">Playbooks</a>
+        <a href="#toolkit">Toolkit</a>
         <a href="#contact">Contact</a>
-      </div>
-    </nav>
+      </nav>
+    </div>
+  </header>
 
-    <header class="hero">
-      <div class="badge">
-        <span class="badge-dot"></span>
-        Growth &amp; Performance Marketer • Singapore
+  <div class="container">
+
+    <!-- 1. OPERATOR-FIRST HERO (No school mentioned upfront) -->
+    <section id="about" class="hero">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Hi, I’m Petrina — Growth &amp; Performance Marketer • Singapore
       </div>
-      <h1>Scaling paid acquisition with <em>data rigor</em> and creative storytelling.</h1>
-      <p>
-        Performance marketer experienced in scaling multi-market paid user acquisition across Meta, TikTok, Google, and Apple Search Ads—bridging MMP attribution, budget pacing, and creative strategy across fintech, e-commerce, and global agency teams.
+      <h1>Scaling user acquisition through <em>data rigor</em> and creative strategy.</h1>
+      <p class="intro-text">
+        I’m a performance marketer with hands-on experience running multi-market paid acquisition, influencer amplification, and commercial analytics across <strong>fintech, marketplace e-commerce, and global enterprise accounts</strong>.
       </p>
-      <div class="cta-row">
-        <a href="mailto:petrinah38@gmail.com" class="btn-primary">Email Me</a>
-        <a href="https://www.linkedin.com/in/petrina-ho/" target="_blank" class="btn-secondary">LinkedIn ↗</a>
-        <a href="#work" class="btn-secondary">View Case Studies ↓</a>
+      <p class="intro-text">
+        Whether I’m pacing daily acquisition budgets toward $5k/day, auditing AppsFlyer attribution and deep links, or turning 60+ brand trackers into commercial QBR recommendations, I focus on the intersection of <strong>clean tracking, sharp creative hooks, and measurable conversion growth</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="#playbooks" class="btn-primary">See My Growth Playbooks ↓</a>
+        <a href="Petrina_Ho_Resume.pdf" target="_blank" class="btn-outline">Resume PDF ↗</a>
       </div>
-    </header>
 
-    <div class="metrics">
-      <div class="metric-card">
-        <h3>$5k / day</h3>
-        <p>Regional paid acquisition pacing &amp; daily KYC scaling at YouTrip</p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <h3>$5k / day</h3>
+          <p>Regional acquisition pacing &amp; daily KYC conversion scaling</p>
+        </div>
+        <div class="stat-box">
+          <h3>4 Markets</h3>
+          <p>Multi-market campaign operations across SG, TH, AU &amp; MY</p>
+        </div>
+        <div class="stat-box">
+          <h3>60+ Brands</h3>
+          <p>FMCG GMV, AMS &amp; commercial spend trackers managed</p>
+        </div>
+        <div class="stat-box">
+          <h3>5+ Channels</h3>
+          <p>Meta, TikTok, Google, ASA, X &amp; emerging AI ad pilots</p>
+        </div>
       </div>
-      <div class="metric-card">
-        <h3>4 Markets</h3>
-        <p>Multi-market campaign ops across SG, TH, AU &amp; MY</p>
-      </div>
-      <div class="metric-card">
-        <h3>60+ Brands</h3>
-        <p>FMCG GMV, AMS &amp; spend trackers managed at Shopee</p>
-      </div>
-      <div class="metric-card">
-        <h3>5+ Channels</h3>
-        <p>Meta, TikTok, Google, ASA, X &amp; ChatGPT Ads pilots</p>
+    </section>
+
+  </div>
+
+  <!-- BRAND CAROUSEL -->
+  <div class="brands-section">
+    <div class="brands-label">Brands &amp; Organizations I’ve Worked With</div>
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+        <!-- Set 1 -->
+        <div class="brand-group">
+          <div class="brand-pill">
+            <span class="brand-name">YouTrip</span>
+            <span class="brand-sector">Fintech • Regional UA</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Shopee</span>
+            <span class="brand-sector">E-Commerce • FMCG</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Apple</span>
+            <span class="brand-sector">Consumer Tech • Paid Social</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Gov.sg</span>
+            <span class="brand-sector">Public Sector • Media Planning</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Philips</span>
+            <span class="brand-sector">Consumer Electronics • QBRs</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Publicis Groupe</span>
+            <span class="brand-sector">Global Agency • WOG</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Omnicom Media Group</span>
+            <span class="brand-sector">Performance &amp; LEAP</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Scoot Airlines</span>
+            <span class="brand-sector">Aviation • Pitch Strategy</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Trylah Labs</span>
+            <span class="brand-sector">Fintech • Lifecycle &amp; UX</span>
+          </div>
+        </div>
+        <!-- Set 2 (Seamless loop) -->
+        <div class="brand-group" aria-hidden="true">
+          <div class="brand-pill">
+            <span class="brand-name">YouTrip</span>
+            <span class="brand-sector">Fintech • Regional UA</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Shopee</span>
+            <span class="brand-sector">E-Commerce • FMCG</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Apple</span>
+            <span class="brand-sector">Consumer Tech • Paid Social</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Gov.sg</span>
+            <span class="brand-sector">Public Sector • Media Planning</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Philips</span>
+            <span class="brand-sector">Consumer Electronics • QBRs</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Publicis Groupe</span>
+            <span class="brand-sector">Global Agency • WOG</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Omnicom Media Group</span>
+            <span class="brand-sector">Performance &amp; LEAP</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Scoot Airlines</span>
+            <span class="brand-sector">Aviation • Pitch Strategy</span>
+          </div>
+          <div class="brand-pill">
+            <span class="brand-name">Trylah Labs</span>
+            <span class="brand-sector">Fintech • Lifecycle &amp; UX</span>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
 
-    <section id="work">
-      <div class="section-label">Selected Work &amp; Impact</div>
-      <div class="case-grid">
+  <div class="container">
 
-        <article class="case-card">
-          <div class="case-meta">
-            <span>YOUTRIP • FINTECH GROWTH</span>
-            <span>SG • TH • AU • MY</span>
-          </div>
-          <h3>Regional Paid Acquisition, KOL Amplification &amp; Attribution Infrastructure</h3>
-          <p>
-            Built and scaled regional user acquisition campaigns across Meta, Google, TikTok, and Apple Search Ads, supporting daily spend scaling up to $5k/day. Owned Spark Ads &amp; KOL boosting pipelines, audited AppsFlyer event tracking and deep links, and launched pilot setups on emerging channels like ChatGPT Ads.
-          </p>
-          <div class="tags">
-            <span class="tag">Meta &amp; TikTok Ads</span>
-            <span class="tag">Apple Search Ads</span>
-            <span class="tag">AppsFlyer MMP</span>
-            <span class="tag">OneSignal CRM</span>
-            <span class="tag">Spark Ads</span>
-          </div>
-        </article>
+    <!-- 2. CORE CAPABILITIES (Synthesizes all skills without copying a resume timeline) -->
+    <section id="capabilities">
+      <div class="section-label">Core Capabilities</div>
+      <h2 class="section-title">What I Bring to a Growth Team</h2>
+      <p class="section-sub">
+        Across in-house growth teams, marketplace commerce, and Big 6 media agencies, I’ve built full-funnel execution across four core pillars.
+      </p>
 
-        <article class="case-card">
-          <div class="case-meta">
-            <span>SHOPEE • E-COMMERCE ANALYTICS</span>
-            <span>60+ FMCG BRANDS</span>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-brands">YouTrip • Apple (OMG) • Gov.sg (Publicis)</div>
+            <h3>Multi-Market Paid Acquisition</h3>
+            <p>
+              End-to-end campaign launches, bid optimization, placement exclusions, and daily budget pacing across SG, TH, AU, and MY—plus pilot testing on emerging channels like ChatGPT Ads.
+            </p>
           </div>
-          <h3>FMCG Brand Performance Storytelling &amp; Commercial Trackers</h3>
-          <p>
-            Prepared client-facing business review decks for enterprise partners like Philips by consolidating Marketing Solution spends, GMV, and AMS data. Streamlined performance and inventory trackers across 60+ brands to turn raw marketplace metrics into actionable media recommendations.
-          </p>
-          <div class="tags">
-            <span class="tag">GMV &amp; AMS Analytics</span>
-            <span class="tag">Client QBR Decks</span>
-            <span class="tag">Excel Modeling</span>
-            <span class="tag">Data Hygiene</span>
+          <div class="pill-wrap">
+            <span class="pill">Meta Ads</span>
+            <span class="pill">TikTok Ads</span>
+            <span class="pill">Google Ads</span>
+            <span class="pill">Apple Search Ads</span>
+            <span class="pill">X Ads</span>
+            <span class="pill">Budget Pacing</span>
           </div>
-        </article>
+        </div>
 
-        <article class="case-card">
-          <div class="case-meta">
-            <span>PUBLICIS &amp; OMG • ENTERPRISE MEDIA</span>
-            <span>GOV.SG &amp; APPLE</span>
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-brands">YouTrip • Trylah Labs • Scoot Pitch</div>
+            <h3>Creative Strategy &amp; KOL Amplification</h3>
+            <p>
+              Running regional influencer paid amplification and Spark Ads pipelines—owning creator briefs, asset readaptations, naming taxonomy, budget splits, and UI/UX landing adjustments.
+            </p>
           </div>
-          <h3>High-Compliance Media Planning &amp; Brand-Safe Social Execution</h3>
-          <p>
-            Managed Whole-of-Government campaign workflows and End-of-Campaign (EOC) reporting for Gov.sg at Publicis Groupe. Previously led social campaign pacing, Power BI reporting, and sitelist brand-safety evaluations for Apple across TikTok and X at Omnicom Media Group (OMG LEAP Selectee).
-          </p>
-          <div class="tags">
-            <span class="tag">Media Planning</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">Brand Safety / Sitelists</span>
-            <span class="tag">EOC Reporting</span>
+          <div class="pill-wrap">
+            <span class="pill">Spark Ads</span>
+            <span class="pill">KOL Whitelisting</span>
+            <span class="pill">Creative Briefs</span>
+            <span class="pill">Figma &amp; Canva</span>
+            <span class="pill">WordPress UX</span>
           </div>
-        </article>
+        </div>
 
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-brands">YouTrip • Trylah Labs</div>
+            <h3>Tracking, Attribution &amp; CRM Lifecycle</h3>
+            <p>
+              Auditing campaign tracking infrastructure, mobile deep links, audience exclusion lists, MMP event postbacks, CRM segmentation, and responsive HTML email templates.
+            </p>
+          </div>
+          <div class="pill-wrap">
+            <span class="pill">AppsFlyer MMP</span>
+            <span class="pill">Deep Linking</span>
+            <span class="pill">OneSignal CRM</span>
+            <span class="pill">MJML Email</span>
+            <span class="pill">Salesforce</span>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-brands">Shopee • Philips • Apple • Gov.sg</div>
+            <h3>Commercial Analytics &amp; Media Reporting</h3>
+            <p>
+              Consolidating GMV, AMS, and paid media spend across 60+ brands into client-facing QBR and End-of-Campaign (EOC) decks, automated trackers, and brand-safety sitelist audits.
+            </p>
+          </div>
+          <div class="pill-wrap">
+            <span class="pill">SQL</span>
+            <span class="pill">Power BI</span>
+            <span class="pill">Excel Modeling</span>
+            <span class="pill">QBR &amp; EOC Decks</span>
+            <span class="pill">Brand Safety</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="experience">
-      <div class="section-label">Experience</div>
+    <!-- 3. GROWTH PLAYBOOKS (Deep-dive thinking) -->
+    <section id="playbooks">
+      <div class="section-label">How I Solve Problems</div>
+      <h2 class="section-title">Selected Growth Playbooks</h2>
 
-      <div class="exp-item">
-        <div class="exp-header">
-          <div><span class="exp-role">Performance Marketing Intern</span> · <span class="exp-company">YouTrip</span></div>
-          <span class="exp-date">May 2026 – Present</span>
-        </div>
-        <ul class="exp-list">
-          <li>Built, launched, and scaled paid acquisition campaigns across Meta, Google, TikTok, and Apple Search Ads (SG, TH, AU, MY), optimizing bid strategies and placement exclusions.</li>
-          <li>Managed regional KOL paid amplification and Spark Ads pipelines, including creative briefs, asset readaptations, naming conventions, and budget splits.</li>
-          <li>Audited campaign tracking infrastructure, deep links, audience exclusion lists, AppsFlyer event tracking, and OneSignal CRM segments.</li>
-          <li>Monitored daily KYC conversion numbers and budget pacing up to $5k/day while executing pilot setups for new expansion markets and ChatGPT Ads.</li>
-        </ul>
-      </div>
+      <div class="cases-grid">
+        <article class="case-box">
+          <div class="case-header">
+            <span class="case-tag">Paid Social &amp; Creator Amplification</span>
+            <span class="case-context">Regional Fintech • SG, TH, AU, MY</span>
+          </div>
+          <h3>Structuring KOL Spark Ads Testing While Scaling Toward $5k/Day</h3>
+          <div class="case-breakdown">
+            <p><strong>The Challenge:</strong> Scaling creator-led paid social across four distinct APAC markets quickly leads to creative fatigue, overlapping audiences, and messy attribution if assets aren't systematized.</p>
+            <p><strong>My Execution:</strong> Built strict cross-channel naming conventions, managed asset readaptations and creator briefs, and calibrated budget splits alongside placement and audience exclusions to protect daily KYC acquisition efficiency.</p>
+            <p><strong>Key Principle:</strong> Creator content scales sustainably only when paired with disciplined media buying hygiene and rapid creative iteration.</p>
+          </div>
+        </article>
 
-      <div class="exp-item">
-        <div class="exp-header">
-          <div><span class="exp-role">Client Partner Intern</span> · <span class="exp-company">Shopee</span></div>
-          <span class="exp-date">Jun 2025 – Aug 2025</span>
-        </div>
-        <ul class="exp-list">
-          <li>Tracked FMCG brand performance and built client-facing business review decks for Philips using Marketing Solution Spends, GMV, and AMS data.</li>
-          <li>Maintained and analyzed performance and inventory trackers across 60+ brands, improving data accuracy and reporting speed.</li>
-        </ul>
-      </div>
+        <article class="case-box">
+          <div class="case-header">
+            <span class="case-tag">Attribution &amp; Funnel Hygiene</span>
+            <span class="case-context">Mobile App Acquisition &amp; Expansion</span>
+          </div>
+          <h3>Pre-Launch MMP, Deep Link &amp; CRM Segmentation Audits</h3>
+          <div class="case-breakdown">
+            <p><strong>The Challenge:</strong> High-intent ad clicks lose conversion momentum when mobile deep links drop users on generic screens or AppsFlyer events misfire between install and downstream KYC.</p>
+            <p><strong>My Execution:</strong> Audited deep links, AppsFlyer event tracking, exclusion lists, and OneSignal CRM segments across active campaigns and pilot setups for new expansion markets and ChatGPT Ads.</p>
+            <p><strong>Key Principle:</strong> Accurate event attribution is the foundation of profitable scaling—you can only optimize what you cleanly measure.</p>
+          </div>
+        </article>
 
-      <div class="exp-item">
-        <div class="exp-header">
-          <div><span class="exp-role">Media Planning Intern (Gov.sg)</span> · <span class="exp-company">Publicis Groupe</span></div>
-          <span class="exp-date">Apr 2024 – Jul 2024</span>
-        </div>
-        <ul class="exp-list">
-          <li>Managed Whole-of-Government (WOG) media planning workflows, vendor coordination, and performance reporting.</li>
-          <li>Contributed data verification and strategic insights to End-of-Campaign (EOC) review decks.</li>
-        </ul>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-header">
-          <div><span class="exp-role">Performance Intern (Apple)</span> · <span class="exp-company">Omnicom Media Group</span></div>
-          <span class="exp-date">Sep 2023 – Mar 2024</span>
-        </div>
-        <ul class="exp-list">
-          <li>Led social media campaigns for Apple across X and TikTok, overseeing budget pacing, Power BI reporting, and sitelist evaluations.</li>
-          <li>Selected for the OMG LEAP Programme to develop a pitch campaign for Scoot Airlines.</li>
-        </ul>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-header">
-          <div><span class="exp-role">Marketing Intern</span> · <span class="exp-company">Trylah Labs (Fintech Startup)</span></div>
-          <span class="exp-date">Sep 2022 – Aug 2023</span>
-        </div>
-        <ul class="exp-list">
-          <li>Built responsive HTML email templates with MJML, updated WordPress UX layouts, and created merchant onboarding pitch decks.</li>
-        </ul>
+        <article class="case-box">
+          <div class="case-header">
+            <span class="case-tag">E-Commerce Analytics &amp; Storytelling</span>
+            <span class="case-context">Marketplace FMCG • 60+ Brands</span>
+          </div>
+          <h3>Turning Multi-Brand Spend &amp; GMV Trackers into QBR Strategy</h3>
+          <div class="case-breakdown">
+            <p><strong>The Challenge:</strong> Enterprise FMCG partners like Philips need clear commercial direction—not raw rows of AMS spend, inventory status, and GMV data.</p>
+            <p><strong>My Execution:</strong> Consolidated and cleaned performance trackers across 60+ brands, translating spend efficiency and marketplace trends into structured Quarterly Business Review narratives.</p>
+            <p><strong>Key Principle:</strong> Data creates commercial value when it tells a clear story about where to reallocate the next dollar.</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="stack">
-      <div class="section-label">MarTech Stack &amp; Education</div>
-      <div class="stack-group">
-        <h4>Ad Platforms &amp; Attribution</h4>
-        <div class="tags">
-          <span class="tag">Meta Ads Manager</span>
-          <span class="tag">TikTok Ads Manager</span>
-          <span class="tag">Google Ads</span>
-          <span class="tag">Apple Search Ads (ASA)</span>
-          <span class="tag">X Ads Manager</span>
-          <span class="tag">AppsFlyer (MMP)</span>
-          <span class="tag">OneSignal</span>
-          <span class="tag">Salesforce</span>
+    <!-- 4. TOOLKIT & BACKGROUND (Credentials quietly placed here) -->
+    <section id="toolkit">
+      <div class="section-label">Stack &amp; Credentials</div>
+      <h2 class="section-title">Tools, Certifications &amp; Education</h2>
+
+      <div class="two-col">
+        <div>
+          <div class="stack-block" style="margin-bottom: 22px;">
+            <h4>Ad Platforms &amp; Attribution</h4>
+            <div class="pill-wrap">
+              <span class="pill">Meta Ads Manager</span>
+              <span class="pill">TikTok Ads Manager</span>
+              <span class="pill">Google Ads</span>
+              <span class="pill">Apple Search Ads (ASA)</span>
+              <span class="pill">X Ads Manager</span>
+              <span class="pill">AppsFlyer</span>
+              <span class="pill">OneSignal</span>
+              <span class="pill">Salesforce</span>
+            </div>
+          </div>
+
+          <div class="stack-block">
+            <h4>Analytics, Design &amp; Web</h4>
+            <div class="pill-wrap">
+              <span class="pill">SQL</span>
+              <span class="pill">Power BI</span>
+              <span class="pill">Advanced Excel</span>
+              <span class="pill">Figma</span>
+              <span class="pill">Canva</span>
+              <span class="pill">MJML (HTML Email)</span>
+              <span class="pill">WordPress</span>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="stack-group">
-        <h4>Analytics, Design &amp; Web</h4>
-        <div class="tags">
-          <span class="tag">SQL</span>
-          <span class="tag">Power BI</span>
-          <span class="tag">Advanced Excel</span>
-          <span class="tag">Figma</span>
-          <span class="tag">Canva</span>
-          <span class="tag">MJML (HTML Email)</span>
-          <span class="tag">WordPress</span>
+
+        <div>
+          <div class="stack-block">
+            <h4>Certifications &amp; Education</h4>
+            <div class="bg-item">
+              <strong>OMG LEAP Programme Selectee</strong>
+              <span>Omnicom Media Group • Dec 2023</span>
+            </div>
+            <div class="bg-item">
+              <strong>SQL for Non-Programmers &amp; Salesforce Essential</strong>
+              <span>LinkedIn Learning Certifications • Apr 2025</span>
+            </div>
+            <div class="bg-item" style="margin-top: 16px;">
+              <strong>B.A. in Marketing and English Language</strong>
+              <span>Singapore University of Social Sciences (SUSS)</span>
+            </div>
+            <div class="bg-item">
+              <strong>Diploma in Business Administration (Marketing)</strong>
+              <span>Singapore Polytechnic</span>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="stack-group" style="margin-top: 24px;">
-        <h4>Education &amp; Certifications</h4>
-        <p style="font-size: 0.94rem; color: var(--muted);">
-          <strong>Singapore University of Social Sciences (SUSS)</strong> — B.A. in Marketing and English Language (2024 – Present)<br>
-          <strong>Singapore Polytechnic</strong> — Diploma in Business Administration (Marketing)<br>
-          <strong>Certifications:</strong> SQL for Non-Programmers • Salesforce Essential Training • OMG LEAP
-        </p>
       </div>
     </section>
 
+    <!-- 5. SINGLE CLEAN CONTACT SECTION -->
     <footer id="contact">
-      <h2>Let’s talk growth, media &amp; creative.</h2>
-      <p>Based in Singapore. Open to growth marketing, user acquisition, and media strategy opportunities.</p>
-      <div class="cta-row">
+      <div class="section-label">Get in Touch</div>
+      <h2>Let’s talk growth, paid media &amp; brand strategy.</h2>
+      <p>
+        Based in Singapore. Feel free to reach out directly via email or LinkedIn for growth marketing opportunities or to chat about performance strategy.
+      </p>
+      <div class="contact-links">
         <a href="mailto:petrinah38@gmail.com" class="btn-primary">petrinah38@gmail.com</a>
-        <a href="https://www.linkedin.com/in/petrina-ho/" target="_blank" class="btn-secondary">Connect on LinkedIn ↗</a>
+        <a href="https://www.linkedin.com/in/petrina-ho/" target="_blank" class="text-link">LinkedIn Profile ↗</a>
       </div>
     </footer>
+
   </div>
 </body>
 </html>
