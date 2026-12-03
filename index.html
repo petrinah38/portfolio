@@ -305,7 +305,7 @@
       flex-wrap: wrap;
     }
 
-    /* Editorial Card + Hibiscus + Tabby Cat Avatar */
+    /* Editorial Card + Hibiscus + Lineless Tabby Cat Avatar */
     .illus-card-holder {
       position: relative;
       width: 246px;
@@ -349,11 +349,12 @@
 
     .illus-cat {
       position: absolute;
-      top: 10px;
-      right: 20px;
-      width: 66px;
+      top: 2px;
+      right: 16px;
+      width: 78px;
       height: auto;
       z-index: 3;
+      filter: drop-shadow(0 4px 10px rgba(43, 17, 23, 0.08));
     }
 
     /* =========================================================
@@ -1157,7 +1158,7 @@
             </div>
           </div>
 
-          <!-- Editorial Card with Hibiscus & Golden-Brown Tabby Avatar -->
+          <!-- Editorial Card with Hibiscus & Lineless Golden-Brown Tabby Avatar -->
           <div class="illus-card-holder" aria-hidden="true">
             <div class="illus-card">
               <span class="illus-card-label">SG • TH • AU • MY</span>
@@ -1177,56 +1178,68 @@
               <circle cx="97" cy="38" r="2.2" fill="#F6E27F"/>
             </svg>
 
-            <!-- Golden-Brown Tabby Cat Avatar with Plaid Bandana -->
-            <svg class="illus-cat" viewBox="0 0 100 108" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Ears -->
-              <path d="M18 42 L9 11 C16 8, 27 18, 31 31 Z" fill="#A38059" stroke="#2B1117" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M15 35 L11 16 C16 14, 22 21, 25 28 Z" fill="#E6B8B8"/>
-              <path d="M82 42 L91 11 C84 8, 73 18, 69 31 Z" fill="#A38059" stroke="#2B1117" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M85 35 L89 16 C84 14, 78 21, 75 28 Z" fill="#E6B8B8"/>
+            <!-- Lineless Flat-Vector Golden-Brown Tabby Avatar -->
+            <svg class="illus-cat" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="catBadgeClip">
+                  <circle cx="60" cy="60" r="54"/>
+                </clipPath>
+              </defs>
 
-              <!-- Sandy Golden-Brown Head Base -->
-              <path d="M15 52 C12 75, 25 87, 50 87 C75 87, 88 75, 85 52 C82 32, 70 28, 50 28 C30 28, 18 32, 15 52 Z" fill="#C4A27A" stroke="#2B1117" stroke-width="2.2"/>
+              <!-- Soft Blush-Cream Circular Badge Frame -->
+              <circle cx="60" cy="60" r="54" fill="#F2D7D0" stroke="#F6F7EE" stroke-width="3"/>
 
-              <!-- Lighter Cream Cheeks & Muzzle -->
-              <ellipse cx="50" cy="68" rx="18" ry="13" fill="#EFE4D2"/>
-              <ellipse cx="30" cy="63" rx="9" ry="7" fill="#E5D5BC" opacity="0.75"/>
-              <ellipse cx="70" cy="63" rx="9" ry="7" fill="#E5D5BC" opacity="0.75"/>
+              <g clip-path="url(#catBadgeClip)">
+                <!-- Ears (Lineless Soft Shapes) -->
+                <path d="M27 52 L24 22 C24 18, 30 17, 34 20 L48 36 Z" fill="#A68259"/>
+                <path d="M93 52 L96 22 C96 18, 90 17, 86 20 L72 36 Z" fill="#A68259"/>
 
-              <!-- Classic Tabby 'M' Forehead & Cheek Stripes -->
-              <path d="M50 29 L50 39 M43 30 L45 38 M57 30 L55 38" stroke="#3B281E" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M38 35 Q50 38 62 35" stroke="#3B281E" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M18 50 L29 52 M19 57 L27 57 M22 64 L29 63" stroke="#3B281E" stroke-width="2" stroke-linecap="round"/>
-              <path d="M82 50 L71 52 M81 57 L73 57 M78 64 L71 63" stroke="#3B281E" stroke-width="2" stroke-linecap="round"/>
+                <!-- Inner Ears with Fluffy Zig-Zag Fur Tufts -->
+                <path d="M29 46 L28 26 C28 24, 31 23, 33 25 L43 37 L38 39 L41 42 L35 44 Z" fill="#F2B8B5"/>
+                <path d="M91 46 L92 26 C92 24, 89 23, 87 25 L77 37 L82 39 L79 42 L85 44 Z" fill="#F2B8B5"/>
 
-              <!-- Pale Green Eyes -->
-              <ellipse cx="36" cy="52" rx="6.5" ry="5.5" fill="#B9C97E" stroke="#2B1117" stroke-width="1.8"/>
-              <ellipse cx="36" cy="52" rx="2.3" ry="4.2" fill="#2B1117"/>
-              <circle cx="34.5" cy="50" r="1.2" fill="#FFFFFF"/>
+                <!-- Neck / Chest Base -->
+                <path d="M34 78 L26 120 L94 120 L86 78 Z" fill="#B89368"/>
+                <path d="M44 82 L40 120 L80 120 L76 82 Z" fill="#EFE4D2"/>
 
-              <ellipse cx="64" cy="52" rx="6.5" ry="5.5" fill="#B9C97E" stroke="#2B1117" stroke-width="1.8"/>
-              <ellipse cx="64" cy="52" rx="2.3" ry="4.2" fill="#2B1117"/>
-              <circle cx="62.5" cy="50" r="1.2" fill="#FFFFFF"/>
+                <!-- Cute Chubby Cat Head -->
+                <path d="M24 58 C22 77, 36 87, 60 87 C84 87, 98 77, 96 58 C94 39, 80 33, 60 33 C40 33, 26 39, 24 58 Z" fill="#C49F73"/>
 
-              <!-- Terracotta Pink Nose & Mouth -->
-              <path d="M46.5 62 L53.5 62 L50 66 Z" fill="#D47A6A" stroke="#2B1117" stroke-width="1.4" stroke-linejoin="round"/>
-              <path d="M50 66 L50 69 M44 70 Q47 72 50 69 Q53 72 56 70" stroke="#2B1117" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+                <!-- Cream Muzzle & Cheek Puffs -->
+                <ellipse cx="60" cy="70" rx="20" ry="13" fill="#EFE4D2"/>
+                <circle cx="52" cy="70" r="8.5" fill="#F6EFE2"/>
+                <circle cx="68" cy="70" r="8.5" fill="#F6EFE2"/>
 
-              <!-- Whiskers -->
-              <path d="M28 63 L9 60 M28 67 L10 68" stroke="#F6F7EE" stroke-width="1.3" stroke-linecap="round"/>
-              <path d="M72 63 L91 60 M72 67 L90 68" stroke="#F6F7EE" stroke-width="1.3" stroke-linecap="round"/>
+                <!-- Soft Tabby Stripes -->
+                <path d="M60 33 L60 44" stroke="#6E4E32" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M51 35 L53 43" stroke="#6E4E32" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M69 35 L67 43" stroke="#6E4E32" stroke-width="2.8" stroke-linecap="round"/>
 
-              <!-- Red & Navy Plaid Bandana -->
-              <path d="M22 81 Q50 93 78 81 L71 97 L50 104 L29 97 Z" fill="#C83E37" stroke="#2B1117" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M36 86 L34 99 M50 88 L50 103 M64 86 L66 99" stroke="#233142" stroke-width="2.5" opacity="0.7"/>
-              <path d="M27 91 Q50 98 73 91" stroke="#F6F7EE" stroke-width="1.4" opacity="0.75"/>
+                <path d="M25 56 L36 58" stroke="#6E4E32" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M26 64 L35 64" stroke="#6E4E32" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M95 56 L84 58" stroke="#6E4E32" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M94 64 L85 64" stroke="#6E4E32" stroke-width="2.6" stroke-linecap="round"/>
 
-              <!-- Paws Resting Over Card Edge -->
-              <ellipse cx="25" cy="89" rx="8.5" ry="7" fill="#C4A27A" stroke="#2B1117" stroke-width="2"/>
-              <path d="M22 84 L22 92 M26 84 L26 92" stroke="#2B1117" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Big Cute Round Eyes with White Shine Dots -->
+                <circle cx="43" cy="57" r="5.2" fill="#2B1117"/>
+                <circle cx="41.3" cy="55.2" r="1.8" fill="#FFFFFF"/>
 
-              <ellipse cx="75" cy="89" rx="8.5" ry="7" fill="#C4A27A" stroke="#2B1117" stroke-width="2"/>
-              <path d="M74 84 L74 92 M78 84 L78 92" stroke="#2B1117" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="77" cy="57" r="5.2" fill="#2B1117"/>
+                <circle cx="75.3" cy="55.2" r="1.8" fill="#FFFFFF"/>
+
+                <!-- Tiny Soft Pink Nose & ':3' Smile -->
+                <path d="M56.5 65.5 C56.5 64, 63.5 64, 63.5 65.5 C63.5 67.5, 61 69, 60 69 C59 69, 56.5 67.5, 56.5 65.5 Z" fill="#E68A8A"/>
+                <path d="M60 69 L60 72 M53 72.5 Q56.5 75.5 60 72 Q63.5 75.5 67 72.5" stroke="#5A3E36" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+                <!-- Clean White Whiskers -->
+                <path d="M36 66 L15 63 M36 70 L16 72" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+                <path d="M84 66 L105 63 M84 70 L104 72" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+
+                <!-- Cute Red & Navy Plaid Bandana Collar -->
+                <path d="M33 83 Q60 94 87 83 L78 106 L60 113 L42 106 Z" fill="#D95436"/>
+                <path d="M47 87 L45 108 M60 89 L60 113 M73 87 L75 108" stroke="#2B1117" stroke-width="3" opacity="0.45"/>
+                <path d="M38 94 Q60 101 82 94" stroke="#F6F7EE" stroke-width="2" opacity="0.65"/>
+              </g>
             </svg>
           </div>
         </div>
