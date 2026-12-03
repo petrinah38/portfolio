@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Petrina Ho — Growth &amp; Performance Marketing Portfolio</title>
+  <title>Petrina's Portfolio — Growth &amp; Performance Marketing</title>
   <meta name="description" content="Growth & Performance Marketer scaling multi-market paid acquisition, MMP attribution, and brand narratives across fintech, e-commerce, and enterprise accounts." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* =========================================================
-       PETRINA HO — LEFT-INDEX BINDER & LIGHT SAGE DOSSIER
-       Cohesive Light Nature Palette: Misty Sage, Cream, Sand & Blush Clay
+       PETRINA'S PORTFOLIO — LEFT-EDGE SLOPED INDEX DIVIDER BINDER
+       Cohesive Light Nature Palette: Misty Sage, Cream & Sand
        ========================================================= */
 
     :root {
@@ -20,7 +20,6 @@
       --sheet-cream: #F9F8F3;
       --sec-sage: #EDF2E6;
       --sec-sand: #F3EFE4;
-      --sec-blush: #F5E8E1;
       --ink: #222B23;
       --muted: #566157;
       --terracotta: #C85A3B;
@@ -53,7 +52,7 @@
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      padding: 32px 20px 80px;
+      padding: 32px 24px 80px;
       overflow-x: hidden;
     }
 
@@ -62,77 +61,88 @@
     }
 
     /* =========================================================
-       BINDER WORKSPACE: STICKY LEFT TABS + UNIFIED FOLDER SHEET
+       BINDER WORKSPACE: LEFT-EDGE SLOPED DIVIDER TABS + FOLDER SHEET
        ========================================================= */
     .binder-workspace {
-      max-width: 1060px;
+      max-width: 1020px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 168px 1fr;
+      grid-template-columns: 56px 1fr;
       align-items: start;
       position: relative;
     }
 
-    /* Sticky Left Vertical Folder Tabs (Never covers content!) */
+    /* Sticky Left-Edge Sloped Divider Tabs */
     .left-tabs-rail {
       position: sticky;
       top: 32px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-top: 38px;
+      gap: 4px;
+      padding-top: 34px;
       z-index: 20;
     }
 
     .left-tab {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding: 12px 14px 12px 12px;
-      border-top-left-radius: 16px;
-      border-bottom-left-radius: 16px;
+      justify-content: center;
+      gap: 8px;
+      width: 52px;
+      padding: 16px 8px;
+      border-top-left-radius: 18px 24px;
+      border-bottom-left-radius: 18px 24px;
       border: 1.5px solid var(--border-ink);
       border-right: none;
       text-decoration: none;
       color: var(--ink);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       position: relative;
-      left: 2px;
-      box-shadow: -4px 4px 12px rgba(34, 43, 35, 0.05);
-      transition: transform 0.2s ease, background-color 0.2s ease, padding-left 0.2s ease;
+      left: 4px;
+      box-shadow: -4px 4px 12px rgba(34, 43, 35, 0.06);
+      transition: transform 0.2s ease, background-color 0.2s ease, width 0.2s ease, left 0.2s ease;
     }
 
     .left-tab:nth-child(1) { background: var(--sheet-cream); }
     .left-tab:nth-child(2) { background: var(--sec-sage); }
     .left-tab:nth-child(3) { background: var(--sec-sand); }
-    .left-tab:nth-child(4) { background: var(--sec-blush); }
+    .left-tab:nth-child(4) { background: var(--sheet-cream); }
 
     .left-tab:hover {
       transform: translateX(-4px);
     }
 
-    /* Active Tab Fuses Seamlessly Into the Folder Sheet */
     .left-tab.active {
-      background: var(--sheet-cream);
-      padding-left: 16px;
+      width: 58px;
       left: 1.5px;
       z-index: 25;
-      box-shadow: -6px 6px 16px rgba(34, 43, 35, 0.08);
+      box-shadow: -6px 6px 16px rgba(34, 43, 35, 0.1);
     }
 
     .left-tab.active .tab-num {
       color: var(--terracotta);
     }
 
+    .tab-label-vertical {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     .tab-num {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 400;
       color: var(--muted);
     }
 
-    /* Die-Cut Sticker Badge on Left Tabs */
+    /* Die-Cut Sticker Badge on Left Divider Tabs */
     .tab-sticker {
       width: 28px;
       height: 28px;
@@ -168,7 +178,6 @@
       z-index: 10;
     }
 
-    /* Subtle Botanical Vine Accent in Top-Right of Cover */
     .bg-leaf {
       position: absolute;
       bottom: 0;
@@ -181,7 +190,7 @@
     }
 
     /* =========================================================
-       SECTION 01: OVERVIEW (COVER PAGE)
+       SECTIONS (COHESIVE CREAM, SAGE & SAND PALETTE)
        ========================================================= */
     .sheet-section {
       padding: 44px 48px 50px;
@@ -203,8 +212,9 @@
       border-top: 1.5px dashed rgba(34, 43, 35, 0.18);
     }
 
+    /* Matches main folder sheet cream seamlessly! */
     .sec-contact {
-      background: var(--sec-blush);
+      background: var(--sheet-cream);
       border-top: 1.5px dashed rgba(34, 43, 35, 0.18);
     }
 
@@ -219,31 +229,12 @@
       border-bottom: 1.5px dotted rgba(34, 43, 35, 0.2);
     }
 
-    .cover-owner {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
     .cover-name {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 2.25rem;
+      font-size: 2.3rem;
       line-height: 1;
       color: var(--ink);
       text-decoration: none;
-    }
-
-    .cover-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--sec-sage);
-      color: var(--ink);
-      border: 1px solid var(--border-ink);
-      padding: 3px 10px;
-      border-radius: 6px;
     }
 
     .hero-grid {
@@ -325,11 +316,6 @@
     .btn-outline:hover {
       border-color: var(--ink);
       transform: translateY(-1px);
-    }
-
-    .btn-sm {
-      padding: 7px 14px;
-      font-size: 0.8rem;
     }
 
     /* LinkedIn Profile Photo Frame + Hibiscus Sticker */
@@ -723,7 +709,7 @@
     }
 
     /* =========================================================
-       SECTION 04: COHESIVE LIGHT CONTACT SECTION
+       SECTION 04: CONTACT FOOTER (MATCHING MAIN SHEET CREAM!)
        ========================================================= */
     .contact-eyebrow {
       font-size: 0.75rem;
@@ -754,7 +740,7 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 16px;
     }
 
     .btn-dark {
@@ -978,50 +964,9 @@
     }
 
     /* =========================================================
-       RESPONSIVE BREAKPOINTS (MOBILE COLLAPSES TABS TO TOP ROW)
+       RESPONSIVE BREAKPOINTS
        ========================================================= */
-    @media (max-width: 880px) {
-      .binder-workspace {
-        grid-template-columns: 1fr;
-      }
-
-      .left-tabs-rail {
-        position: sticky;
-        top: 8px;
-        flex-direction: row;
-        padding-top: 0;
-        padding-left: 12px;
-        gap: 6px;
-        overflow-x: auto;
-        scrollbar-width: none;
-      }
-
-      .left-tabs-rail::-webkit-scrollbar {
-        display: none;
-      }
-
-      .left-tab {
-        border-radius: 14px 14px 0 0;
-        border: 1.5px solid var(--border-ink);
-        border-bottom: none;
-        left: 0;
-        top: 2px;
-        padding: 8px 12px;
-        white-space: nowrap;
-        box-shadow: none;
-      }
-
-      .left-tab:hover {
-        transform: translateY(-2px);
-      }
-
-      .left-tab.active {
-        left: 0;
-        top: 1.5px;
-        padding-left: 12px;
-        padding-bottom: 10px;
-      }
-
+    @media (max-width: 820px) {
       .impact-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1029,7 +974,26 @@
 
     @media (max-width: 680px) {
       body { padding: 14px 10px 56px; }
-      .sheet-section { padding: 30px 20px 36px; }
+      .binder-workspace {
+        grid-template-columns: 44px 1fr;
+      }
+      .left-tab {
+        width: 42px;
+        padding: 12px 5px;
+        font-size: 0.72rem;
+      }
+      .left-tab.active {
+        width: 46px;
+      }
+      .tab-sticker {
+        width: 24px;
+        height: 24px;
+      }
+      .tab-sticker svg {
+        width: 17px;
+        height: 17px;
+      }
+      .sheet-section { padding: 28px 18px 34px; }
       .hero-grid, .exp-cards-grid { grid-template-columns: 1fr; }
       .pfp-holder { margin: 8px auto 0; }
     }
@@ -1039,7 +1003,7 @@
 
   <div class="binder-workspace">
 
-    <!-- STICKY LEFT VERTICAL BINDER TABS (NEVER FLOATS OVER CONTENT!) -->
+    <!-- STICKY LEFT-EDGE SLOPED DIVIDER TABS -->
     <nav class="left-tabs-rail" aria-label="Portfolio binder tabs">
 
       <!-- Tab 01: Overview + HIBISCUS STICKER -->
@@ -1056,10 +1020,10 @@
             <circle cx="81" cy="25" r="3" fill="#F4DF86"/>
           </svg>
         </span>
-        <span><span class="tab-num">01.</span> Overview</span>
+        <span class="tab-label-vertical"><span class="tab-num">01.</span> Overview</span>
       </a>
 
-      <!-- Tab 02: Core Impact + GOLDEN TABBY STICKER -->
+      <!-- Tab 02: Impact + GOLDEN TABBY STICKER -->
       <a href="#impact" class="left-tab" data-target="impact">
         <span class="tab-sticker" aria-hidden="true">
           <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1078,7 +1042,7 @@
             <path d="M30 81 Q50 90 70 81 L62 94 L38 94 Z" fill="#C85A3B"/>
           </svg>
         </span>
-        <span><span class="tab-num">02.</span> Impact</span>
+        <span class="tab-label-vertical"><span class="tab-num">02.</span> Impact</span>
       </a>
 
       <!-- Tab 03: Experience + BABY'S BREATH STICKER -->
@@ -1103,7 +1067,7 @@
             <circle cx="68" cy="48" r="1.8" fill="#E7D89C"/>
           </svg>
         </span>
-        <span><span class="tab-num">03.</span> Experience</span>
+        <span class="tab-label-vertical"><span class="tab-num">03.</span> Experience</span>
       </a>
 
       <!-- Tab 04: Contact + TUXEDO CAT STICKER -->
@@ -1127,7 +1091,7 @@
             <path d="M44 69 Q47 72 50 69 Q53 72 56 69" stroke="#231F20" stroke-width="2" stroke-linecap="round" fill="none"/>
           </svg>
         </span>
-        <span><span class="tab-num">04.</span> Contact</span>
+        <span class="tab-label-vertical"><span class="tab-num">04.</span> Contact</span>
       </a>
 
     </nav>
@@ -1149,13 +1113,9 @@
           <path d="M85 145 Q70 125 50 140 Q65 160 85 145 Z" stroke="#566157" stroke-width="1.2" fill="none"/>
         </svg>
 
-        <!-- Name on Top-Left of Folder Cover -->
+        <!-- Clean Cover Header -->
         <div class="cover-header-row">
-          <div class="cover-owner">
-            <a href="#overview" class="cover-name">Petrina Ho</a>
-            <span class="cover-tag">Portfolio Dossier • 2026</span>
-          </div>
-          <a href="./Petrina_Resume_2026.pdf" target="_blank" rel="noopener" class="btn-outline btn-sm">Resume (PDF) ↗</a>
+          <a href="#overview" class="cover-name">Petrina's Portfolio</a>
         </div>
 
         <div class="hero-grid">
@@ -1166,14 +1126,13 @@
             </p>
             <div class="hero-actions">
               <a href="#experience" class="btn-primary">Explore Experience ↓</a>
-              <a href="./Petrina_Resume_2026.pdf" target="_blank" rel="noopener" class="btn-outline">Download Resume ↗</a>
+              <a href="#contact" class="btn-outline">Get in Touch</a>
             </div>
           </div>
 
-          <!-- Your LinkedIn Profile Photo Frame + Hibiscus Sticker -->
+          <!-- LinkedIn Profile Photo Frame + Hibiscus Sticker -->
           <div class="pfp-holder">
             <div class="pfp-circle">
-              <!-- Upload your LinkedIn photo to GitHub as 'profile.jpg' -->
               <img src="./profile.jpg" alt="Petrina Ho" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="pfp-fallback" style="display: none;">
                 <strong>PH</strong>
@@ -1409,7 +1368,7 @@
       </section>
 
       <!-- =========================================================
-           04. COHESIVE LIGHT BLUSH-TERRACOTTA CONTACT SECTION
+           04. CONTACT FOOTER (MATCHING MAIN FOLDER CREAM!)
            ========================================================= -->
       <footer id="contact" class="sheet-section sec-contact reveal">
         <div class="contact-eyebrow">Get in Touch</div>
@@ -1420,8 +1379,8 @@
           <button type="button" class="btn-dark" id="copyEmailBtn" data-email="petrinah38@gmail.com">
             petrinah38@gmail.com <span class="copy-icon">📋</span>
           </button>
-          <a href="https://www.linkedin.com/in/petrina-ho/" target="_blank" rel="noopener" class="contact-link">LinkedIn ↗</a>
-          <a href="tel:+6597339121" class="contact-link">+65 9733 9121</a>
+          <a href="./Petrina_Resume_2026.pdf" target="_blank" rel="noopener" class="btn-outline">Resume (PDF) ↗</a>
+          <a href="https://www.linkedin.com/in/petrina-ho" target="_blank" rel="noopener" class="contact-link">LinkedIn ↗</a>
         </div>
       </footer>
 
@@ -1581,7 +1540,7 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      /* 1. Active Left Binder Tab Highlighting on Scroll & Click */
+      /* 1. Active Left Sloped Divider Tab Highlighting on Scroll & Click */
       const sections = document.querySelectorAll('.sheet-section[id]');
       const leftTabs = document.querySelectorAll('.left-tab');
 
