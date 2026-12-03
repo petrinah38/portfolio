@@ -6,178 +6,281 @@
   <title>Petrina Ho — Growth & Performance Marketing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF9F6;
-      --surface: #FFFFFF;
-      --text: #141413;
-      --muted: #5C5B57;
-      --accent: #1D4ED8;
-      --accent-soft: #EFF6FF;
-      --border: #E5E2DC;
+      --sage-bg: #D8DEC0;
+      --cream-card: #F6F7EE;
+      --cream-soft: #ECEFD9;
+      --espresso: #2B1117;
+      --muted: #524245;
+      --hibiscus: #D95436;
+      --blush-tab: #EAB7B7;
+      --mint-tab: #BCC5A4;
+      --cream-tab: #F4F5E4;
+      --border-soft: rgba(43, 17, 23, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background-color: var(--sage-bg);
+      color: var(--espresso);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* Decorative Right-Edge Folder Tabs (Inspired by your reference!) */
+    .side-tabs {
+      position: fixed;
+      right: 0;
+      top: 12%;
+      bottom: 8%;
+      width: 26px;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .tab-mint { flex: 1.2; background: var(--mint-tab); border-top-left-radius: 8px; }
+    .tab-blush { flex: 1.5; background: var(--blush-tab); border-top-left-radius: 8px; margin-top: -6px; }
+    .tab-cream { flex: 1.4; background: var(--cream-tab); border-top-left-radius: 8px; margin-top: -6px; }
+    .tab-dark { flex: 2.2; background: var(--espresso); border-top-left-radius: 8px; margin-top: -6px; }
 
     .container {
       max-width: 880px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 36px 0 24px;
+      position: relative;
     }
 
     /* Sticky Top Navigation */
     header.navbar {
       position: sticky;
       top: 0;
-      background: rgba(250, 249, 246, 0.92);
+      background: rgba(216, 222, 192, 0.92);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
       z-index: 100;
     }
 
     .nav-inner {
       max-width: 880px;
       margin: 0 auto;
-      padding: 18px 24px;
+      padding: 16px 36px 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .logo {
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
       text-decoration: none;
-      color: var(--text);
+      color: var(--espresso);
     }
 
     .nav-links {
       display: flex;
-      gap: 26px;
+      gap: 24px;
       align-items: center;
     }
 
     .nav-links a {
       text-decoration: none;
-      color: var(--muted);
+      color: var(--espresso);
       font-size: 0.88rem;
       font-weight: 500;
-      transition: color 0.2s;
+      opacity: 0.82;
+      transition: opacity 0.2s, color 0.2s;
     }
 
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--hibiscus);
+    }
 
-    /* Hero / Operator Introduction */
+    /* Hero Section */
     .hero {
-      padding: 76px 0 52px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 99px;
-      margin-bottom: 22px;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      background: #2563EB;
-      border-radius: 50%;
+      padding: 72px 0 54px;
+      position: relative;
     }
 
     h1 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(2.45rem, 5vw, 3.45rem);
-      font-weight: 500;
-      line-height: 1.12;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(3rem, 6.2vw, 4.5rem);
+      font-weight: 400;
+      line-height: 0.98;
       letter-spacing: -0.02em;
-      margin-bottom: 22px;
+      color: var(--espresso);
+      margin-bottom: 18px;
     }
 
     h1 em {
       font-style: italic;
-      color: var(--accent);
+      color: var(--hibiscus);
+    }
+
+    /* Signature Espresso Pill Bar with Cream Dots */
+    .title-pill-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .espresso-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--espresso);
+      color: var(--cream-card);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 11px;
+      height: 11px;
+      background: var(--cream-card);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .hero-body-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
     }
 
     .intro-text {
-      font-size: 1.07rem;
-      color: var(--muted);
-      max-width: 690px;
-      margin-bottom: 16px;
+      font-size: 1.02rem;
+      color: var(--espresso);
+      opacity: 0.88;
+      max-width: 640px;
+      margin-bottom: 14px;
     }
 
     .intro-text strong {
-      color: var(--text);
-      font-weight: 600;
+      font-weight: 700;
+      opacity: 1;
+    }
+
+    .hibiscus-art {
+      width: 118px;
+      height: 118px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 14px rgba(43, 17, 23, 0.12));
     }
 
     .hero-actions {
-      margin-top: 28px;
+      margin-top: 24px;
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
     }
 
     .btn-primary {
-      background: var(--text);
-      color: #FFF;
+      background: var(--espresso);
+      color: var(--cream-card);
       padding: 11px 22px;
       border-radius: 8px;
       text-decoration: none;
       font-size: 0.9rem;
-      font-weight: 500;
-      transition: opacity 0.2s;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
     }
 
-    .btn-primary:hover { opacity: 0.85; }
+    .btn-primary:hover {
+      background: var(--hibiscus);
+      transform: translateY(-1px);
+    }
 
     .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--cream-card);
+      color: var(--espresso);
+      border: 1px solid var(--border-soft);
       padding: 11px 22px;
       border-radius: 8px;
       text-decoration: none;
       font-size: 0.9rem;
-      font-weight: 500;
-      transition: border-color 0.2s;
+      font-weight: 600;
+      transition: border-color 0.2s, transform 0.15s;
     }
 
-    .btn-outline:hover { border-color: var(--text); }
+    .btn-outline:hover {
+      border-color: var(--espresso);
+      transform: translateY(-1px);
+    }
+
+    /* Dotted Divider (Matches template!) */
+    .dotted-line {
+      border: none;
+      border-top: 2px dotted var(--espresso);
+      opacity: 0.45;
+      margin: 44px 0 0;
+    }
+
+    /* Quick Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .stat-box {
+      background: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .stat-box h3 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--espresso);
+    }
+
+    .stat-box p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
 
     /* Brand Carousel */
     .brands-section {
-      padding: 30px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      padding: 28px 0;
+      background: var(--espresso);
+      color: var(--cream-card);
       overflow: hidden;
     }
 
     .brands-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
+      letter-spacing: 0.1em;
+      color: var(--blush-tab);
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       text-align: center;
     }
 
@@ -185,14 +288,14 @@
       position: relative;
       width: 100%;
       overflow: hidden;
-      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     }
 
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: scrollBrands 28s linear infinite;
+      animation: scrollBrands 30s linear infinite;
     }
 
     .marquee-track:hover {
@@ -202,8 +305,8 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding-right: 16px;
+      gap: 14px;
+      padding-right: 14px;
     }
 
     .brand-pill {
@@ -211,23 +314,24 @@
       flex-direction: column;
       align-items: flex-start;
       padding: 11px 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--cream-card);
+      color: var(--espresso);
       border-radius: 10px;
       white-space: nowrap;
     }
 
     .brand-name {
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
-      color: var(--text);
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      color: var(--espresso);
     }
 
     .brand-sector {
       font-size: 0.72rem;
       color: var(--muted);
       font-weight: 500;
+      margin-top: 2px;
     }
 
     @keyframes scrollBrands {
@@ -237,97 +341,98 @@
 
     /* Sections */
     section {
-      padding: 68px 0;
-      border-bottom: 1px solid var(--border);
-      scroll-margin-top: 64px;
+      padding: 64px 0;
+      scroll-margin-top: 60px;
     }
 
-    .section-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 8px;
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
     .section-title {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.95rem;
-      font-weight: 500;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 2.9rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--espresso);
+    }
+
+    .mini-pill {
+      background: var(--espresso);
+      color: var(--cream-card);
+      font-size: 0.78rem;
+      font-style: italic;
+      padding: 5px 14px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .mini-dots span {
+      width: 6px;
+      height: 6px;
+      background: var(--blush-tab);
+      border-radius: 50%;
     }
 
     .section-sub {
       color: var(--muted);
       font-size: 0.96rem;
-      max-width: 620px;
-      margin-bottom: 32px;
+      max-width: 640px;
+      margin-bottom: 30px;
     }
 
-    /* Quick Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      margin-top: 36px;
-    }
-
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
-    }
-
-    .stat-box h3 {
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-
-    .stat-box p {
-      font-size: 0.83rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* 4 Core Growth Pillars (Replaces Resume Timeline!) */
+    /* 4 Core Growth Pillars */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
 
     .pillar-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
       padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
     }
 
     .pillar-brands {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--hibiscus);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       margin-bottom: 8px;
     }
 
     .pillar-card h3 {
-      font-size: 1.15rem;
-      font-weight: 600;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.15;
       margin-bottom: 10px;
-      letter-spacing: -0.01em;
     }
 
     .pillar-card p {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--muted);
       margin-bottom: 18px;
     }
@@ -339,25 +444,24 @@
     }
 
     .pill {
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--sage-bg);
+      color: var(--espresso);
       font-size: 0.76rem;
       padding: 4px 10px;
       border-radius: 6px;
-      font-weight: 500;
-      color: var(--text);
+      font-weight: 600;
     }
 
-    /* Deep-Dive Playbooks */
+    /* Growth Playbooks */
     .cases-grid {
       display: grid;
-      gap: 20px;
+      gap: 18px;
     }
 
     .case-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
       padding: 28px;
     }
 
@@ -371,11 +475,11 @@
     }
 
     .case-tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--hibiscus);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
     }
 
     .case-context {
@@ -385,32 +489,44 @@
     }
 
     .case-box h3 {
-      font-size: 1.2rem;
-      font-weight: 600;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1.15;
       margin-bottom: 14px;
     }
 
     .case-breakdown {
       display: grid;
-      gap: 10px;
-      font-size: 0.93rem;
+      gap: 9px;
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
     .case-breakdown strong {
-      color: var(--text);
+      color: var(--espresso);
     }
 
-    /* Toolkit & Background (Education tucked cleanly here) */
+    /* Toolkit & Credentials */
     .two-col {
       display: grid;
       grid-template-columns: 1.2fr 1fr;
-      gap: 32px;
+      gap: 24px;
     }
 
-    .stack-block h4 {
-      font-size: 0.92rem;
-      font-weight: 600;
+    .toolkit-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .toolkit-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--hibiscus);
       margin-bottom: 12px;
     }
 
@@ -419,54 +535,91 @@
       font-size: 0.91rem;
     }
 
+    .bg-item:last-child { margin-bottom: 0; }
+
     .bg-item span {
       display: block;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
-    /* Single Clean Contact Footer */
+    /* Footer */
     footer {
-      padding: 68px 0 84px;
-      scroll-margin-top: 64px;
+      padding: 56px 0 84px;
+      scroll-margin-top: 60px;
     }
 
-    footer h2 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 2rem;
-      font-weight: 500;
-      margin-bottom: 10px;
+    .footer-card {
+      background: var(--espresso);
+      color: var(--cream-card);
+      border-radius: 18px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
     }
 
-    footer p {
-      color: var(--muted);
-      max-width: 540px;
-      margin-bottom: 24px;
-      font-size: 0.98rem;
+    .footer-card h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .footer-card p {
+      color: var(--sage-bg);
+      max-width: 520px;
+      margin-bottom: 26px;
+      font-size: 0.96rem;
     }
 
     .contact-links {
       display: flex;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
       align-items: center;
-      font-size: 0.95rem;
     }
 
-    .contact-links a.text-link {
-      color: var(--text);
+    .btn-cream {
+      background: var(--cream-card);
+      color: var(--espresso);
+      padding: 11px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .btn-cream:hover {
+      background: var(--blush-tab);
+    }
+
+    .footer-link {
+      color: var(--cream-card);
       font-weight: 600;
+      font-size: 0.92rem;
       text-decoration: underline;
       text-underline-offset: 4px;
     }
 
     @media (max-width: 720px) {
-      .pillars-grid, .two-col { grid-template-columns: 1fr; }
+      .pillars-grid, .two-col, .hero-body-grid { grid-template-columns: 1fr; }
+      .hibiscus-art { width: 84px; height: 84px; }
+      .side-tabs { width: 12px; }
       .nav-links { gap: 14px; font-size: 0.82rem; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Decorative Folder Tabs on Right Edge -->
+  <div class="side-tabs" aria-hidden="true">
+    <div class="tab-mint"></div>
+    <div class="tab-blush"></div>
+    <div class="tab-cream"></div>
+    <div class="tab-dark"></div>
+  </div>
 
   <!-- Navigation -->
   <header class="navbar">
@@ -484,23 +637,49 @@
 
   <div class="container">
 
-    <!-- 1. OPERATOR-FIRST HERO (No school mentioned upfront) -->
+    <!-- 1. OPERATOR-FIRST HERO -->
     <section id="about" class="hero">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        Hi, I’m Petrina — Growth &amp; Performance Marketer • Singapore
+      <h1>Growth &amp; Performance<br>Marketing <em>Portfolio.</em></h1>
+
+      <div class="title-pill-row">
+        <div class="espresso-pill">
+          <span>Hi, I’m Petrina — Singapore</span>
+          <div class="dots" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
       </div>
-      <h1>Scaling user acquisition through <em>data rigor</em> and creative strategy.</h1>
-      <p class="intro-text">
-        I’m a performance marketer with hands-on experience running multi-market paid acquisition, influencer amplification, and commercial analytics across <strong>fintech, marketplace e-commerce, and global enterprise accounts</strong>.
-      </p>
-      <p class="intro-text">
-        Whether I’m pacing daily acquisition budgets toward $5k/day, auditing AppsFlyer attribution and deep links, or turning 60+ brand trackers into commercial QBR recommendations, I focus on the intersection of <strong>clean tracking, sharp creative hooks, and measurable conversion growth</strong>.
-      </p>
-      <div class="hero-actions">
-        <a href="#playbooks" class="btn-primary">See My Growth Playbooks ↓</a>
-        <a href="Petrina_Ho_Resume.pdf" target="_blank" class="btn-outline">Resume PDF ↗</a>
+
+      <div class="hero-body-grid">
+        <div>
+          <p class="intro-text">
+            I’m a performance marketer with hands-on experience scaling multi-market paid acquisition, influencer amplification, and commercial analytics across <strong>fintech, marketplace e-commerce, and global enterprise brands</strong>.
+          </p>
+          <p class="intro-text">
+            From pacing daily user acquisition budgets toward $5k/day and auditing AppsFlyer deep links, to turning 60+ brand trackers into commercial QBR strategy—I bridge <strong>clean tracking, sharp creative hooks, and measurable conversion growth</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#playbooks" class="btn-primary">See My Growth Playbooks ↓</a>
+            <a href="Petrina_Ho_Resume.pdf" target="_blank" class="btn-outline">Resume PDF ↗</a>
+          </div>
+        </div>
+
+        <!-- Botanical Hibiscus Accent (Matches your reference!) -->
+        <svg class="hibiscus-art" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M60 58C48 34 22 30 16 48C10 66 36 74 60 58Z" fill="#D95436"/>
+          <path d="M60 58C56 30 76 12 92 22C108 32 90 54 60 58Z" fill="#E46B4E"/>
+          <path d="M60 58C86 48 108 66 100 84C92 102 68 88 60 58Z" fill="#C94528"/>
+          <path d="M60 58C74 82 58 108 40 102C22 96 34 70 60 58Z" fill="#E46B4E"/>
+          <path d="M60 58C34 70 12 56 18 38C24 20 50 34 60 58Z" fill="#B83B20" opacity="0.55"/>
+          <circle cx="60" cy="58" r="8" fill="#6E1D12"/>
+          <path d="M60 58Q78 44 94 34" stroke="#F6E27F" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="95" cy="33" r="3" fill="#F6E27F"/>
+          <circle cx="90" cy="30" r="2.2" fill="#F6E27F"/>
+          <circle cx="97" cy="38" r="2.2" fill="#F6E27F"/>
+        </svg>
       </div>
+
+      <hr class="dotted-line" />
 
       <div class="stats-grid">
         <div class="stat-box">
@@ -568,7 +747,7 @@
             <span class="brand-sector">Fintech • Lifecycle &amp; UX</span>
           </div>
         </div>
-        <!-- Set 2 (Seamless loop) -->
+        <!-- Set 2 (Seamless Loop) -->
         <div class="brand-group" aria-hidden="true">
           <div class="brand-pill">
             <span class="brand-name">YouTrip</span>
@@ -613,12 +792,17 @@
 
   <div class="container">
 
-    <!-- 2. CORE CAPABILITIES (Synthesizes all skills without copying a resume timeline) -->
+    <!-- 2. CORE CAPABILITIES -->
     <section id="capabilities">
-      <div class="section-label">Core Capabilities</div>
-      <h2 class="section-title">What I Bring to a Growth Team</h2>
+      <div class="section-header-row">
+        <h2 class="section-title">What I Bring to a Team</h2>
+        <div class="mini-pill">
+          <span>Capabilities</span>
+          <div class="mini-dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
       <p class="section-sub">
-        Across in-house growth teams, marketplace commerce, and Big 6 media agencies, I’ve built full-funnel execution across four core pillars.
+        Across in-house fintech growth, marketplace commerce, and global media agencies, I’ve built full-funnel execution across four core pillars.
       </p>
 
       <div class="pillars-grid">
@@ -691,12 +875,22 @@
           </div>
         </div>
       </div>
+
+      <hr class="dotted-line" />
     </section>
 
-    <!-- 3. GROWTH PLAYBOOKS (Deep-dive thinking) -->
+    <!-- 3. GROWTH PLAYBOOKS -->
     <section id="playbooks">
-      <div class="section-label">How I Solve Problems</div>
-      <h2 class="section-title">Selected Growth Playbooks</h2>
+      <div class="section-header-row">
+        <h2 class="section-title">Selected Growth Playbooks</h2>
+        <div class="mini-pill">
+          <span>How I Think</span>
+          <div class="mini-dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <p class="section-sub">
+        A closer look at the operational systems and analytical frameworks behind my day-to-day execution.
+      </p>
 
       <div class="cases-grid">
         <article class="case-box">
@@ -738,77 +932,79 @@
           </div>
         </article>
       </div>
+
+      <hr class="dotted-line" />
     </section>
 
-    <!-- 4. TOOLKIT & BACKGROUND (Credentials quietly placed here) -->
+    <!-- 4. TOOLKIT & CREDENTIALS -->
     <section id="toolkit">
-      <div class="section-label">Stack &amp; Credentials</div>
-      <h2 class="section-title">Tools, Certifications &amp; Education</h2>
+      <div class="section-header-row">
+        <h2 class="section-title">MarTech Stack &amp; Credentials</h2>
+        <div class="mini-pill">
+          <span>Toolkit</span>
+          <div class="mini-dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
 
-      <div class="two-col">
-        <div>
-          <div class="stack-block" style="margin-bottom: 22px;">
-            <h4>Ad Platforms &amp; Attribution</h4>
-            <div class="pill-wrap">
-              <span class="pill">Meta Ads Manager</span>
-              <span class="pill">TikTok Ads Manager</span>
-              <span class="pill">Google Ads</span>
-              <span class="pill">Apple Search Ads (ASA)</span>
-              <span class="pill">X Ads Manager</span>
-              <span class="pill">AppsFlyer</span>
-              <span class="pill">OneSignal</span>
-              <span class="pill">Salesforce</span>
-            </div>
+      <div class="two-col" style="margin-top: 24px;">
+        <div class="toolkit-card">
+          <h4>Ad Platforms &amp; Attribution</h4>
+          <div class="pill-wrap" style="margin-bottom: 22px;">
+            <span class="pill">Meta Ads Manager</span>
+            <span class="pill">TikTok Ads Manager</span>
+            <span class="pill">Google Ads</span>
+            <span class="pill">Apple Search Ads (ASA)</span>
+            <span class="pill">X Ads Manager</span>
+            <span class="pill">AppsFlyer</span>
+            <span class="pill">OneSignal</span>
+            <span class="pill">Salesforce</span>
           </div>
 
-          <div class="stack-block">
-            <h4>Analytics, Design &amp; Web</h4>
-            <div class="pill-wrap">
-              <span class="pill">SQL</span>
-              <span class="pill">Power BI</span>
-              <span class="pill">Advanced Excel</span>
-              <span class="pill">Figma</span>
-              <span class="pill">Canva</span>
-              <span class="pill">MJML (HTML Email)</span>
-              <span class="pill">WordPress</span>
-            </div>
+          <h4>Analytics, Design &amp; Web</h4>
+          <div class="pill-wrap">
+            <span class="pill">SQL</span>
+            <span class="pill">Power BI</span>
+            <span class="pill">Advanced Excel</span>
+            <span class="pill">Figma</span>
+            <span class="pill">Canva</span>
+            <span class="pill">MJML (HTML Email)</span>
+            <span class="pill">WordPress</span>
           </div>
         </div>
 
-        <div>
-          <div class="stack-block">
-            <h4>Certifications &amp; Education</h4>
-            <div class="bg-item">
-              <strong>OMG LEAP Programme Selectee</strong>
-              <span>Omnicom Media Group • Dec 2023</span>
-            </div>
-            <div class="bg-item">
-              <strong>SQL for Non-Programmers &amp; Salesforce Essential</strong>
-              <span>LinkedIn Learning Certifications • Apr 2025</span>
-            </div>
-            <div class="bg-item" style="margin-top: 16px;">
-              <strong>B.A. in Marketing and English Language</strong>
-              <span>Singapore University of Social Sciences (SUSS)</span>
-            </div>
-            <div class="bg-item">
-              <strong>Diploma in Business Administration (Marketing)</strong>
-              <span>Singapore Polytechnic</span>
-            </div>
+        <div class="toolkit-card">
+          <h4>Certifications &amp; Education</h4>
+          <div class="bg-item">
+            <strong>OMG LEAP Programme Selectee</strong>
+            <span>Omnicom Media Group • Dec 2023</span>
+          </div>
+          <div class="bg-item">
+            <strong>SQL for Non-Programmers &amp; Salesforce Essential</strong>
+            <span>LinkedIn Learning Certifications • Apr 2025</span>
+          </div>
+          <div class="bg-item" style="margin-top: 16px;">
+            <strong>B.A. in Marketing and English Language</strong>
+            <span>Singapore University of Social Sciences (SUSS)</span>
+          </div>
+          <div class="bg-item">
+            <strong>Diploma in Business Administration (Marketing)</strong>
+            <span>Singapore Polytechnic</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. SINGLE CLEAN CONTACT SECTION -->
+    <!-- 5. CONTACT FOOTER -->
     <footer id="contact">
-      <div class="section-label">Get in Touch</div>
-      <h2>Let’s talk growth, paid media &amp; brand strategy.</h2>
-      <p>
-        Based in Singapore. Feel free to reach out directly via email or LinkedIn for growth marketing opportunities or to chat about performance strategy.
-      </p>
-      <div class="contact-links">
-        <a href="mailto:petrinah38@gmail.com" class="btn-primary">petrinah38@gmail.com</a>
-        <a href="https://www.linkedin.com/in/petrina-ho/" target="_blank" class="text-link">LinkedIn Profile ↗</a>
+      <div class="footer-card">
+        <h2>Let’s talk growth, paid media &amp; brand strategy.</h2>
+        <p>
+          Based in Singapore. Feel free to reach out directly via email or LinkedIn for growth marketing opportunities or to chat about performance strategy.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:petrinah38@gmail.com" class="btn-cream">petrinah38@gmail.com</a>
+          <a href="https://www.linkedin.com/in/petrina-ho/" target="_blank" class="footer-link">LinkedIn Profile ↗</a>
+        </div>
       </div>
     </footer>
 
