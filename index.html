@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petrina Ho — Growth & Performance Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --text: #141413;
+      --muted: #5C5B57;
+      --accent: #1E40AF;
+      --accent-soft: #EFF6FF;
+      --border: #E5E2DC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      background: #2563EB;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #FFF;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--text); }
+
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-card h3 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .metric-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    /* Case Studies / Proof of Work */
+    .case-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .case-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -10px rgba(0,0,0,0.06);
+    }
+
+    .case-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .case-card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .case-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Experience Timeline */
+    .exp-item {
+      margin-bottom: 36px;
+    }
+
+    .exp-item:last-child { margin-bottom: 0; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .exp-company {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .exp-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .exp-list {
+      margin-top: 10px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .exp-list li { margin-bottom: 6px; }
+
+    /* Stack */
+    .stack-group {
+      margin-bottom: 20px;
+    }
+
+    .stack-group h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 64px 0 80px;
+      text-align: left;
+    }
+
+    footer h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    footer p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 0 40px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">PETRINA HO</a>
+      <div class="nav-links">
+        <a href="#work">Selected Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#stack">MarTech Stack</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Growth &amp; Performance Marketer • Singapore
+      </div>
+      <h1>Scaling paid acquisition with <em>data rigor</em> and creative storytelling.</h1>
+      <p>
+        Performance marketer experienced in scaling multi-market paid user acquisition across Meta, TikTok, Google, and Apple Search Ads—bridging MMP attribution, budget pacing, and creative strategy across fintech, e-commerce, and global agency teams.
+      </p>
+      <div class="cta-row">
+        <a href="mailto:petrinah38@gmail.com" class="btn-primary">Email Me</a>
+        <a href="https://www.linkedin.com/in/petrina-ho/" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+        <a href="#work" class="btn-secondary">View Case Studies ↓</a>
+      </div>
+    </header>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <h3>$5k / day</h3>
+        <p>Regional paid acquisition pacing &amp; daily KYC scaling at YouTrip</p>
+      </div>
+      <div class="metric-card">
+        <h3>4 Markets</h3>
+        <p>Multi-market campaign ops across SG, TH, AU &amp; MY</p>
+      </div>
+      <div class="metric-card">
+        <h3>60+ Brands</h3>
+        <p>FMCG GMV, AMS &amp; spend trackers managed at Shopee</p>
+      </div>
+      <div class="metric-card">
+        <h3>5+ Channels</h3>
+        <p>Meta, TikTok, Google, ASA, X &amp; ChatGPT Ads pilots</p>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="section-label">Selected Work &amp; Impact</div>
+      <div class="case-grid">
+
+        <article class="case-card">
+          <div class="case-meta">
+            <span>YOUTRIP • FINTECH GROWTH</span>
+            <span>SG • TH • AU • MY</span>
+          </div>
+          <h3>Regional Paid Acquisition, KOL Amplification &amp; Attribution Infrastructure</h3>
+          <p>
+            Built and scaled regional user acquisition campaigns across Meta, Google, TikTok, and Apple Search Ads, supporting daily spend scaling up to $5k/day. Owned Spark Ads &amp; KOL boosting pipelines, audited AppsFlyer event tracking and deep links, and launched pilot setups on emerging channels like ChatGPT Ads.
+          </p>
+          <div class="tags">
+            <span class="tag">Meta &amp; TikTok Ads</span>
+            <span class="tag">Apple Search Ads</span>
+            <span class="tag">AppsFlyer MMP</span>
+            <span class="tag">OneSignal CRM</span>
+            <span class="tag">Spark Ads</span>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-meta">
+            <span>SHOPEE • E-COMMERCE ANALYTICS</span>
+            <span>60+ FMCG BRANDS</span>
+          </div>
+          <h3>FMCG Brand Performance Storytelling &amp; Commercial Trackers</h3>
+          <p>
+            Prepared client-facing business review decks for enterprise partners like Philips by consolidating Marketing Solution spends, GMV, and AMS data. Streamlined performance and inventory trackers across 60+ brands to turn raw marketplace metrics into actionable media recommendations.
+          </p>
+          <div class="tags">
+            <span class="tag">GMV &amp; AMS Analytics</span>
+            <span class="tag">Client QBR Decks</span>
+            <span class="tag">Excel Modeling</span>
+            <span class="tag">Data Hygiene</span>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-meta">
+            <span>PUBLICIS &amp; OMG • ENTERPRISE MEDIA</span>
+            <span>GOV.SG &amp; APPLE</span>
+          </div>
+          <h3>High-Compliance Media Planning &amp; Brand-Safe Social Execution</h3>
+          <p>
+            Managed Whole-of-Government campaign workflows and End-of-Campaign (EOC) reporting for Gov.sg at Publicis Groupe. Previously led social campaign pacing, Power BI reporting, and sitelist brand-safety evaluations for Apple across TikTok and X at Omnicom Media Group (OMG LEAP Selectee).
+          </p>
+          <div class="tags">
+            <span class="tag">Media Planning</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Brand Safety / Sitelists</span>
+            <span class="tag">EOC Reporting</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-label">Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div><span class="exp-role">Performance Marketing Intern</span> · <span class="exp-company">YouTrip</span></div>
+          <span class="exp-date">May 2026 – Present</span>
+        </div>
+        <ul class="exp-list">
+          <li>Built, launched, and scaled paid acquisition campaigns across Meta, Google, TikTok, and Apple Search Ads (SG, TH, AU, MY), optimizing bid strategies and placement exclusions.</li>
+          <li>Managed regional KOL paid amplification and Spark Ads pipelines, including creative briefs, asset readaptations, naming conventions, and budget splits.</li>
+          <li>Audited campaign tracking infrastructure, deep links, audience exclusion lists, AppsFlyer event tracking, and OneSignal CRM segments.</li>
+          <li>Monitored daily KYC conversion numbers and budget pacing up to $5k/day while executing pilot setups for new expansion markets and ChatGPT Ads.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div><span class="exp-role">Client Partner Intern</span> · <span class="exp-company">Shopee</span></div>
+          <span class="exp-date">Jun 2025 – Aug 2025</span>
+        </div>
+        <ul class="exp-list">
+          <li>Tracked FMCG brand performance and built client-facing business review decks for Philips using Marketing Solution Spends, GMV, and AMS data.</li>
+          <li>Maintained and analyzed performance and inventory trackers across 60+ brands, improving data accuracy and reporting speed.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div><span class="exp-role">Media Planning Intern (Gov.sg)</span> · <span class="exp-company">Publicis Groupe</span></div>
+          <span class="exp-date">Apr 2024 – Jul 2024</span>
+        </div>
+        <ul class="exp-list">
+          <li>Managed Whole-of-Government (WOG) media planning workflows, vendor coordination, and performance reporting.</li>
+          <li>Contributed data verification and strategic insights to End-of-Campaign (EOC) review decks.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div><span class="exp-role">Performance Intern (Apple)</span> · <span class="exp-company">Omnicom Media Group</span></div>
+          <span class="exp-date">Sep 2023 – Mar 2024</span>
+        </div>
+        <ul class="exp-list">
+          <li>Led social media campaigns for Apple across X and TikTok, overseeing budget pacing, Power BI reporting, and sitelist evaluations.</li>
+          <li>Selected for the OMG LEAP Programme to develop a pitch campaign for Scoot Airlines.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div><span class="exp-role">Marketing Intern</span> · <span class="exp-company">Trylah Labs (Fintech Startup)</span></div>
+          <span class="exp-date">Sep 2022 – Aug 2023</span>
+        </div>
+        <ul class="exp-list">
+          <li>Built responsive HTML email templates with MJML, updated WordPress UX layouts, and created merchant onboarding pitch decks.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="section-label">MarTech Stack &amp; Education</div>
+      <div class="stack-group">
+        <h4>Ad Platforms &amp; Attribution</h4>
+        <div class="tags">
+          <span class="tag">Meta Ads Manager</span>
+          <span class="tag">TikTok Ads Manager</span>
+          <span class="tag">Google Ads</span>
+          <span class="tag">Apple Search Ads (ASA)</span>
+          <span class="tag">X Ads Manager</span>
+          <span class="tag">AppsFlyer (MMP)</span>
+          <span class="tag">OneSignal</span>
+          <span class="tag">Salesforce</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <h4>Analytics, Design &amp; Web</h4>
+        <div class="tags">
+          <span class="tag">SQL</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Advanced Excel</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Canva</span>
+          <span class="tag">MJML (HTML Email)</span>
+          <span class="tag">WordPress</span>
+        </div>
+      </div>
+      <div class="stack-group" style="margin-top: 24px;">
+        <h4>Education &amp; Certifications</h4>
+        <p style="font-size: 0.94rem; color: var(--muted);">
+          <strong>Singapore University of Social Sciences (SUSS)</strong> — B.A. in Marketing and English Language (2024 – Present)<br>
+          <strong>Singapore Polytechnic</strong> — Diploma in Business Administration (Marketing)<br>
+          <strong>Certifications:</strong> SQL for Non-Programmers • Salesforce Essential Training • OMG LEAP
+        </p>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <h2>Let’s talk growth, media &amp; creative.</h2>
+      <p>Based in Singapore. Open to growth marketing, user acquisition, and media strategy opportunities.</p>
+      <div class="cta-row">
+        <a href="mailto:petrinah38@gmail.com" class="btn-primary">petrinah38@gmail.com</a>
+        <a href="https://www.linkedin.com/in/petrina-ho/" target="_blank" class="btn-secondary">Connect on LinkedIn ↗</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
