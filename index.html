@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Petrina's Portfolio — Growth &amp; Performance Marketing</title>
-  <meta name="description" content="Growth & Performance Marketer scaling multi-market paid acquisition, MMP attribution, and brand narratives across fintech, e-commerce, and enterprise accounts." />
+  <meta name="description" content="Performance & Growth Marketer scaling multi-market paid acquisition across Meta, TikTok, and Google, with hands-on MMP tracking and data reporting across YouTrip, Shopee, OMG, and Publicis." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* =========================================================
-       PETRINA'S PORTFOLIO — LEFT-EDGE SLOPED INDEX DIVIDER BINDER
+       PETRINA'S PORTFOLIO — FROZEN LEFT-EDGE INDEX DIVIDER BINDER
        Cohesive Light Nature Palette: Misty Sage, Cream & Sand
        ========================================================= */
 
@@ -61,7 +61,7 @@
     }
 
     /* =========================================================
-       BINDER WORKSPACE: LEFT-EDGE SLOPED DIVIDER TABS + FOLDER SHEET
+       BINDER WORKSPACE: FROZEN LEFT-EDGE DIVIDER TABS + FOLDER SHEET
        ========================================================= */
     .binder-workspace {
       max-width: 1020px;
@@ -72,10 +72,8 @@
       position: relative;
     }
 
-    /* Sticky Left-Edge Sloped Divider Tabs */
+    /* Frozen Left-Edge Sloped Divider Tabs (Stays anchored at top-left!) */
     .left-tabs-rail {
-      position: sticky;
-      top: 32px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -212,7 +210,6 @@
       border-top: 1.5px dashed rgba(34, 43, 35, 0.18);
     }
 
-    /* Matches main folder sheet cream seamlessly! */
     .sec-contact {
       background: var(--sheet-cream);
       border-top: 1.5px dashed rgba(34, 43, 35, 0.18);
@@ -246,25 +243,26 @@
 
     h1 {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(2.55rem, 4.8vw, 3.75rem);
+      font-size: clamp(2.35rem, 4.4vw, 3.45rem);
       font-weight: 400;
-      line-height: 1.04;
+      line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--ink);
       margin-bottom: 18px;
-      max-width: 610px;
+      max-width: 620px;
     }
 
-    h1 em {
-      font-style: italic;
+    h1 span.pipe {
       color: var(--terracotta);
+      font-weight: 400;
+      margin: 0 2px;
     }
 
     .hero-sub {
-      font-size: 1.02rem;
+      font-size: 1.01rem;
       color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 24px;
+      max-width: 580px;
+      line-height: 1.7;
     }
 
     .hero-sub strong {
@@ -272,32 +270,7 @@
       font-weight: 700;
     }
 
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
     /* Buttons */
-    .btn-primary {
-      background: var(--ink);
-      color: var(--sheet-cream);
-      padding: 11px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .btn-primary:hover {
-      background: var(--terracotta);
-      transform: translateY(-1px);
-    }
-
     .btn-outline {
       background: #FFFFFF;
       color: var(--ink);
@@ -709,7 +682,7 @@
     }
 
     /* =========================================================
-       SECTION 04: CONTACT FOOTER (MATCHING MAIN SHEET CREAM!)
+       SECTION 04: CONTACT FOOTER
        ========================================================= */
     .contact-eyebrow {
       font-size: 0.75rem;
@@ -1003,7 +976,7 @@
 
   <div class="binder-workspace">
 
-    <!-- STICKY LEFT-EDGE SLOPED DIVIDER TABS -->
+    <!-- FROZEN LEFT-EDGE SLOPED DIVIDER TABS -->
     <nav class="left-tabs-rail" aria-label="Portfolio binder tabs">
 
       <!-- Tab 01: Overview + HIBISCUS STICKER -->
@@ -1120,14 +1093,10 @@
 
         <div class="hero-grid">
           <div>
-            <h1>Growth &amp; Performance Marketer scaling multi-market <em>paid acquisition</em> and brand narratives.</h1>
+            <h1>Growth Marketing <span class="pipe">|</span> Media Buying &amp; Planning <span class="pipe">|</span> Analytics</h1>
             <p class="hero-sub">
-              Marketing &amp; English undergraduate at SUSS with hands-on experience managing up to <strong>$5k/day ad spend</strong>, <strong>MMP attribution</strong>, and regional campaign operations across SG, TH, AU &amp; MY.
+              Performance &amp; Growth Marketer scaling multi-market paid acquisition across <strong>Meta, TikTok, and Google</strong>. Experienced in campaign pacing, <strong>AppsFlyer</strong> attribution, CRM support, and creative optimization across fintech and e-commerce (<strong>YouTrip, Shopee, OMG, Publicis</strong>).
             </p>
-            <div class="hero-actions">
-              <a href="#experience" class="btn-primary">Explore Experience ↓</a>
-              <a href="#contact" class="btn-outline">Get in Touch</a>
-            </div>
           </div>
 
           <!-- LinkedIn Profile Photo Frame + Hibiscus Sticker -->
@@ -1368,7 +1337,7 @@
       </section>
 
       <!-- =========================================================
-           04. CONTACT FOOTER (MATCHING MAIN FOLDER CREAM!)
+           04. CONTACT FOOTER
            ========================================================= -->
       <footer id="contact" class="sheet-section sec-contact reveal">
         <div class="contact-eyebrow">Get in Touch</div>
@@ -1540,36 +1509,15 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      /* 1. Active Left Sloped Divider Tab Highlighting on Scroll & Click */
-      const sections = document.querySelectorAll('.sheet-section[id]');
+      /* 1. Left Divider Tab Active State on Click */
       const leftTabs = document.querySelectorAll('.left-tab');
-
-      const setActiveTab = (id) => {
-        leftTabs.forEach(tab => {
-          tab.classList.toggle('active', tab.dataset.target === id);
-        });
-      };
 
       leftTabs.forEach(tab => {
         tab.addEventListener('click', () => {
-          setActiveTab(tab.dataset.target);
+          leftTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
         });
       });
-
-      const updateActiveTabOnScroll = () => {
-        const scrollPos = window.scrollY + 220;
-        sections.forEach(sec => {
-          const top = sec.offsetTop;
-          const height = sec.offsetHeight;
-          const id = sec.getAttribute('id');
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveTab(id);
-          }
-        });
-      };
-
-      window.addEventListener('scroll', updateActiveTabOnScroll, { passive: true });
-      updateActiveTabOnScroll();
 
       /* 2. IntersectionObserver Scroll Reveal */
       const reveals = document.querySelectorAll('.reveal');
